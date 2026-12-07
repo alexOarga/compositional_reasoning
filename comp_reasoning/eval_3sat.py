@@ -22,6 +22,9 @@ from composable_diffusion.model_creation import (
 )
 
 
+# Number of clauses the base (atomic) network takes as input.
+# train_3sat learns a single-clause EBM, so this must stay 1; EBMSAT
+# then groups a full formula into chunks of this size when composing.
 INPUT_CLAUSES = 1
 
 #@hydra.main(version_base=None, config_path="./configs", config_name="eval_sat")

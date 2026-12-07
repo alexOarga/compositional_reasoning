@@ -48,6 +48,10 @@ torch-sparse
     ```bash
     ./scripts/train_3sat.sh
     ```
+- Finetune composed 3-SAT on full formulas
+    ```bash
+    ./scripts/finetune_3sat.sh
+    ```
 - Train Graph Coloring
     ```bash
     ./scripts/train_color.sh

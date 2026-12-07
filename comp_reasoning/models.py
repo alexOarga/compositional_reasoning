@@ -426,7 +426,7 @@ class EBMSAT(nn.Module):
         self.num_clauses = num_clauses
         self.batch_clauses = batch_clauses
 
-    def neg_logp_unnorm(self, x, t, t_annealed, x_initial, mask_clause):
+    def neg_logp_unnorm(self, x, t, x_initial, mask_clause, t_annealed=None):
         energy = torch.zeros_like(x)
         count = torch.zeros_like(x)
         BC = self.batch_clauses
@@ -472,9 +472,7 @@ class EBMSAT(nn.Module):
             sign[sign == -1] = 1.0
 
             t_rep = t.repeat(BC_iter)
-            t_annealed_rep = t_annealed.repeat(BC_iter)
-
-            e = self.net.neg_logp_unnorm(x_e, t_rep, t_annealed_rep, x_initial=sign) # shape: (Batch,)
+            e = self.net.neg_logp_unnorm(x_e, t_rep, x_initial=sign)  # shape: (Batch,)
 
             if not self.training: # This is just done for memory efficiency
                 e = e.detach()
@@ -513,7 +511,7 @@ class EBMSAT(nn.Module):
         energy = energy / count
         return energy.sum(dim=-1)                        
 
-    def forward(self, x, t, t_annealed, x_initial, mask_clause):
+    def forward(self, x, t, x_initial, mask_clause, t_annealed=None):
         energy = torch.zeros_like(x)
         count = torch.zeros_like(x)
         
@@ -554,9 +552,7 @@ class EBMSAT(nn.Module):
             sign[sign == -1] = 1.0
 
             t_rep = t.repeat(BC_iter)
-            t_annealed_rep = t_annealed.repeat(BC_iter)
-
-            e = self.net(x_e, t_rep, t_annealed_rep, x_initial=sign) # shape: (Batch,)
+            e = self.net(x_e, t_rep, x_initial=sign)
             if not self.training: # This is just done for memory efficiency
                 e = e.detach()
             assert e.shape == clause.shape

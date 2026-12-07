@@ -1,0 +1,33 @@
+seed: 0
+device: cuda:0
+train_folder: ./comp_reasoning/data/3sat/train
+valid_folder: ./comp_reasoning/data/3sat/valid
+output_folder: ./comp_reasoning/pk
+# Smaller batch than atomic training: full formulas are much heavier.
+batch_size: 100
+batch_clauses: 300
+epochs: 5000
+num_steps: 100
+diffusion: true
+annealed_landscape: false
+annealed_steps: 10
+contrastive: true
+contrastive_loss_scale: 0.5
+
+model:
+  n_layers: 3
+  emb_dim: 128
+  h_dim: 128
+  widen: 2
+
+optimizer:
+  lr: 1e-4
+  scheduler: None # None, 'CosineLRScheduler'
+  lr_min: 1e-5
+  warmup_t: 1000
+  warmup_lr_init: 1e-5
+
+# Pretrained atomic (single-clause) checkpoint to wrap and finetune.
+chk_pretrained: ./comp_reasoning/pk/new_3_sat_diffusion_contrastive.pk
+# Optional eval alias for the finetuned composed checkpoint.
+chk_model: ./comp_reasoning/pk/fine_3_sat_diffusion_contrastive.pk
